@@ -23,21 +23,53 @@ public class BookIssueService {
     @Autowired
     private BookIssueRepo bookIssueRepo;
 
-    public BookIssue issueBook(String title, Long memberId){
+    public BookIssue issueBook(String title, Long memberId, Long books){
         Book book=bookRepo.findByTitleContaining(title);
+
+        if (book == null){
+            throw new RuntimeException("Book not find with title "+title);
+        }
         if (book.isIssued()){
             return null;
         }
+
+        Member member=memberRepo.findById(memberId)
+                        .orElseThrow(()-> new RuntimeException("Member not found with id "+memberId));
+
+        book.issueBook(books);
         book.setIssued(true);
-        book.issueBook(2L);
         bookRepo.save(book);
         BookIssue bookIssue=new BookIssue();
 
         bookIssue.setIssueDate(LocalDate.now());
         bookIssue.setBook(book);
-        Member member=memberRepo.findById(memberId).orElseThrow(()->new RuntimeException("Member not Found with ID: "+memberId));
         bookIssue.setMember(member);
 
         return bookIssueRepo.save(bookIssue);
+    }
+
+    public BookIssue returnBooks(String title, Long memberId, Long numberOfBooks){
+        Book book=bookRepo.findByTitleContaining(title);
+        if(book == null){
+            throw new RuntimeException("Book not found with title "+title);
+        }
+
+        BookIssue bookIssue=bookIssueRepo.findByBook(book);
+        if (book.isIssued()){
+            Member member=memberRepo.findById(memberId)
+                            .orElseThrow(()->new RuntimeException("Member not found with id "+memberId));
+
+            if (bookIssue.getMember() != member){
+                throw new RuntimeException("This book not issue by this member");
+            }
+            bookIssue.setReturnDate(LocalDate.now());
+            bookIssueRepo.save(bookIssue);
+
+            book.returnBook(numberOfBooks);
+            book.setIssued(false);
+            bookRepo.save(book);
+        }
+
+        return bookIssue;
     }
 }

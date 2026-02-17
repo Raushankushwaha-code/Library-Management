@@ -13,8 +13,13 @@ public class BookIssueController {
     @Autowired
     private BookIssueService issueService;
 
-    @PostMapping("/issueBook")
-    public ResponseEntity<BookIssue> issueBook(@RequestParam String title, @RequestParam Long memberId){
-        return ResponseEntity.ok(issueService.issueBook(title,memberId));
+    @GetMapping("/issueBook")
+    public ResponseEntity<BookIssue> issueBook(@RequestParam String title, @RequestParam Long memberId, @RequestParam Long numberOfBooks){
+        return ResponseEntity.ok(issueService.issueBook(title,memberId,numberOfBooks));
+    }
+
+    @GetMapping("/return")
+    public ResponseEntity<BookIssue> returnBook(@RequestParam String title, @RequestParam Long memberId, @RequestParam Long numberOfBooks){
+        return ResponseEntity.ok(issueService.returnBooks(title,memberId,numberOfBooks));
     }
 }

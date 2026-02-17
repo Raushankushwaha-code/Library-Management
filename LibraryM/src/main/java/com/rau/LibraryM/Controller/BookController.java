@@ -7,9 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/book")
@@ -23,7 +21,7 @@ public class BookController {
         return ResponseEntity.ok(bookService.getAllBooks());
     }
 
-    @GetMapping
+    @GetMapping("/searchByTitle")
     public ResponseEntity<Book> searchByTitle(@RequestParam String title){
         Book book=bookService.searchBookByTitle(title);
         if (book == null){

@@ -27,7 +27,7 @@ public class MemberController {
         return ResponseEntity.status(HttpStatus.OK).body(memberService.allMembers());
     }
 
-    @DeleteMapping
+    @DeleteMapping("/delete")
     public void removeMember(@RequestParam Long id){
         memberService.removeMember(id);
     }

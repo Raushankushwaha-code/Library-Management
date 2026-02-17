@@ -22,6 +22,13 @@ public class BookIssue {
 
     public BookIssue(){}
 
+    public BookIssue(Member member, Book book, LocalDate issueDate, LocalDate returnDate) {
+        this.member = member;
+        this.book = book;
+        this.issueDate = issueDate;
+        this.returnDate = returnDate;
+    }
+
     public Long getId() {
         return id;
     }
